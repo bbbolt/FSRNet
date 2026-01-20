@@ -1,0 +1,68 @@
+name: test_FSRNet_light_x2
+model_type: SRModel
+scale: 2
+num_gpu: auto  # set num_gpu: 0 for cpu mode
+manual_seed: 1234
+
+datasets:
+  test_1:  # the 1st test dataset
+    name: Set5
+    type: PairedImageDataset
+    dataroot_gt: datasets/benchmark/Set5/HR
+    dataroot_lq: datasets/benchmark/Set5/LR_bicubic/X2
+    io_backend:
+      type: disk
+  test_2:  # the 2nd test dataset
+    name: Set14
+    type: PairedImageDataset
+    dataroot_gt: datasets/benchmark/Set14/HR
+    dataroot_lq: datasets/benchmark/Set14/LR_bicubic/X2
+    io_backend:
+      type: disk
+  test_3: # the 3rd test dataset
+    name: BSD100
+    type: PairedImageDataset
+    dataroot_gt: datasets/benchmark/BSD100/HR
+    dataroot_lq: datasets/benchmark/BSD100/LR_bicubic/X2
+    io_backend:
+      type: disk
+  test_4: # the 4th test dataset
+    name: Urban100
+    type: PairedImageDataset
+    dataroot_gt: datasets/benchmark/Urban100/HR
+    dataroot_lq: datasets/benchmark/Urban100/LR_bicubic/X2
+    io_backend:
+      type: disk
+  test_5: # the 5th test dataset
+    name: Manga109
+    type: PairedImageDataset
+    dataroot_gt: datasets/benchmark/Manga109/HR
+    dataroot_lq: datasets/benchmark/Manga109/LR_bicubic/X2
+    io_backend:
+      type: disk
+
+# network structures
+network_g:
+  type: FSRNet
+  upscale_factor: 2
+
+# path
+path:
+  pretrain_network_g: Pretrain_Models/FSRNet_x2.pth
+  strict_load_g: true
+  param_key_g: params_ema
+
+# validation settings
+val:
+  save_img: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 2
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 2
+      test_y_channel: true
